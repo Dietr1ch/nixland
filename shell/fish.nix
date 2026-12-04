@@ -285,7 +285,23 @@
             fd --unrestricted --type 'd' '^\.git$' | sed 's!\.git\/!!'
           '';
         };
-        ",gen_sshkey" = {
+        ",gen_sshkey_rsa" = {
+          body = ''
+            set -l name $argv[1]
+
+            echo "Creating new key at ~/.secrets/ssh/$name"
+            ssh-keygen \
+              -a 128 \
+              -t 'rsa' \
+              -b '4096' \
+              -C "$USER@$(hostname)" \
+              -f ~/.secrets/ssh/$name-rsa
+
+            echo "Key fingerprint:"
+            cat ~/.secrets/ssh/$name-rsa.pub
+          '';
+        };
+        ",gen_sshkey_pq" = {
           body = ''
             set -l name $argv[1]
 
