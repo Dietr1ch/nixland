@@ -292,12 +292,12 @@
             echo "Creating new key at ~/.secrets/ssh/$name"
             ssh-keygen \
               -a 128 \
-              -t 'ed25519' \
+              -t 'mldsa44-ed25519' \
               -C "$USER@$(hostname)" \
-              -f ~/.secrets/ssh/$name
+              -f ~/.secrets/ssh/$name-mldsa44_ed25519
 
             echo "Key fingerprint:"
-            cat ~/.secrets/ssh/$name.pub
+            cat ~/.secrets/ssh/$name-mldsa44_ed25519.pub
           '';
         };
 
