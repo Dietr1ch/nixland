@@ -76,6 +76,7 @@
       settings = {
         init = {
           defaultBranch = lib.mkDefault "master";
+          defaultObjectFormat = lib.mkDefault "sha256";
         };
 
         core = {
