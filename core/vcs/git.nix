@@ -194,6 +194,9 @@
     packages = with pkgs; [
       gh
 
+      forgejo-cli
+      forgejo-mcp
+
       delta
 
       git-absorb
