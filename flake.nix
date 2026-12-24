@@ -78,6 +78,7 @@
         shell-history-atuin = import ./shell/history/atuin.nix;
 
         services-activity_watch = import ./services/activity_watch.nix;
+        services-deepseek_harness = import ./services/deepseek_harness.nix;
       };
   };
 }
