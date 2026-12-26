@@ -63,12 +63,12 @@ in
 
               PrivateTmp = true;
               PrivateDevices = true;
-              ProtectKernelTunables = true;
+              # ProtectKernelTunables = true;
               ProtectKernelModules = true;
               ProtectControlGroups = true;
               ProtectClock = true;
-              ProtectHostname = true;
-              ProtectKernelLogs = true;
+              # ProtectHostname = true;
+              # ProtectKernelLogs = true;
               RestrictSUIDSGID = true;
               LockPersonality = true;
               RestrictRealtime = true;
