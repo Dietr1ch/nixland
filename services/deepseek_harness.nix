@@ -35,6 +35,8 @@ in
               Wants = [ "network.target" ];
             };
 
+            # man:systemd.unit (Specifiers)
+            # man:systemd.exec
             Service = {
               ExecStart = lib.concatStringsSep " " [
                 "${pkgs.deepseek-harness}/bin/dsh web"
@@ -43,6 +45,33 @@ in
               ];
               Restart = "on-failure";
               RestartSec = 5;
+
+              # Hardening
+              # ---------
+
+              # Sandbox the harness host process. Tool commands get a
+              # per-call bwrap sandbox; this also confines the host, its MCP
+              # servers and anything else it starts.
+              NoNewPrivileges = true;
+              CapabilityBoundingSet = "";
+              ProtectSystem = "strict";
+
+              ReadWritePaths = [
+                "%h"
+                "%t"
+              ];
+
+              PrivateTmp = true;
+              PrivateDevices = true;
+              ProtectKernelTunables = true;
+              ProtectKernelModules = true;
+              ProtectControlGroups = true;
+              ProtectClock = true;
+              ProtectHostname = true;
+              ProtectKernelLogs = true;
+              RestrictSUIDSGID = true;
+              LockPersonality = true;
+              RestrictRealtime = true;
             };
 
             Install = {
