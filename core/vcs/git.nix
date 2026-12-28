@@ -192,8 +192,6 @@
 
   home = {
     packages = with pkgs; [
-      gh
-
       forgejo-cli
       forgejo-mcp
 
