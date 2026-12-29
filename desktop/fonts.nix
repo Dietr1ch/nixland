@@ -53,7 +53,7 @@
       fira-mono
       fira-code
       fira-code-symbols
-      fira-math
+      # BROKEN: fira-math
 
       # Roboto
       roboto
