@@ -200,7 +200,6 @@
       git-absorb
       git-appraise # https://github.com/google/git-appraise
       git-bug # https://github.com/git-bug/git-bug
-      git-ignore
       git-trim
       git-workspace # https://github.com/orf/git-workspace
       gitflow
